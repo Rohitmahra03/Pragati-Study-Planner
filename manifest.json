@@ -1,0 +1,22 @@
+
+{
+  "name": "Pragati Study Planner",
+  "short_name": "Pragati",
+  "start_url": "./pages/home.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4338ca",
+  "icons": [
+    {
+      "src": "./assets/pragati-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/pragati-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
