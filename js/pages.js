@@ -1232,9 +1232,7 @@ function renderTimetable() {
     date
   };
 });
-     Math.round((completedTasks / totalTasks) * 100)
-     0;
-
+    
   const content = `
   <div class="daily-progress-card">
       <div class="daily-progress-heading">
@@ -1294,6 +1292,8 @@ function renderTimetable() {
   </div>
 </div>
     
+
+
 
     ${dates.map((date, dayIndex) => {
       const routine = getSmartRoutineForDate(date);
@@ -2344,55 +2344,52 @@ function renderDailySchedule() {
   const isToday = selectedDate === today;
 
   // सोमवार से शनिवार का Routine
+  
   const schoolRoutine = [
-    ["6:30 AM", "6:40 AM", "उठना और तैयार होना", "sunrise"],
-    ["6:40 AM", "7:00 AM", "योग और व्यायाम", "activity"],
-    ["7:00 AM", "7:20 AM", "नहाना और नाश्ता", "coffee"],
-    ["7:20 AM", "8:20 AM", "सुबह की पढ़ाई की तैयारी", "book"],
-    ["8:20 AM", "8:30 AM", "छोटा ब्रेक", "coffee"],
-    ["8:30 AM", "8:50 AM", "English पढ़ना", "book"],
-    ["8:50 AM", "9:20 AM", "Maths Revision", "calculator"],
-    ["9:20 AM", "9:40 AM", "स्कूल की तैयारी", "briefcase"],
-    ["9:40 AM", "10:00 AM", "स्कूल जाना", "bus"],
-    ["10:00 AM", "5:00 PM", "स्कूल", "school"],
-    ["5:00 PM", "5:30 PM", "आराम और नाश्ता", "coffee"],
-    ["5:30 PM", "6:30 PM", "पहला Study Session", "book"],
-    ["6:30 PM", "6:40 PM", "ब्रेक", "coffee"],
-    ["6:40 PM", "7:40 PM", "दूसरा Study Session", "book"],
-    ["7:40 PM", "8:10 PM", "रात का खाना", "utensils"],
-    ["8:10 PM", "8:50 PM", "English Grammar / IT", "laptop"],
-    ["8:50 PM", "9:00 PM", "छोटा ब्रेक", "coffee"],
-    ["9:00 PM", "9:20 PM", "Daily Test", "clipboard-check"],
-    ["9:20 PM", "9:30 PM", "Test Checking और गलतियाँ सुधारना", "check-circle"],
-    ["9:30 PM", "9:45 PM", "अगले दिन की तैयारी", "calendar"],
-    ["9:45 PM", "10:00 PM", "आराम और सोने की तैयारी", "moon"],
-    ["10:00 PM", "10:00 PM", "सोना", "bed"]
+    ["7:20 AM", "8:35 AM", "Maths", "calculator"],
+    ["8:35 AM", "8:50 AM", "Maths Test", "clipboard-check"],
+
+    ["5:30 PM", "6:30 PM", "Physics", "atom"],
+    ["6:30 PM", "6:40 PM", "Physics Test", "clipboard-check"],
+
+    ["6:40 PM", "7:40 PM", "Chemistry", "flask-conical"],
+    ["7:40 PM", "7:50 PM", "Chemistry Test", "clipboard-check"],
+
+    ["7:50 PM", "8:20 PM", "English", "book-open"],
+    ["8:20 PM", "8:30 PM", "English Test", "clipboard-check"],
+
+    ["8:30 PM", "9:00 PM", "English Grammar", "file-pen-line"],
+    ["9:00 PM", "9:10 PM", "Grammar Test", "clipboard-check"],
+
+    ["9:10 PM", "9:40 PM", "IT Part A / Part B", "laptop"],
+    ["9:40 PM", "9:50 PM", "IT Test", "clipboard-check"]
   ];
 
+  
+
   // रविवार का Routine
-  const sundayRoutine = [
-    ["7:00 AM", "7:15 AM", "उठना और तैयार होना", "sunrise"],
-    ["7:15 AM", "7:40 AM", "योग और व्यायाम", "activity"],
-    ["7:40 AM", "8:15 AM", "नहाना और नाश्ता", "coffee"],
-    ["8:15 AM", "9:15 AM", "साप्ताहिक Revision", "book"],
-    ["9:15 AM", "9:30 AM", "ब्रेक", "coffee"],
-    ["9:30 AM", "10:30 AM", "Weekly Test", "clipboard-check"],
-    ["10:30 AM", "11:00 AM", "Test Checking", "check-circle"],
-    ["11:00 AM", "12:00 PM", "अधूरे Topics पूरे करना", "book"],
-    ["12:00 PM", "1:00 PM", "खाली समय और आराम", "coffee"],
-    ["1:00 PM", "2:00 PM", "दोपहर का भोजन", "utensils"],
-    ["2:00 PM", "3:30 PM", "आराम", "bed"],
-    ["3:30 PM", "4:30 PM", "हल्की पढ़ाई और Revision", "book"],
-    ["4:30 PM", "6:00 PM", "खेलना और बाहर समय बिताना", "activity"],
-    ["6:00 PM", "7:00 PM", "अगले सप्ताह की तैयारी", "calendar"],
-    ["7:00 PM", "8:00 PM", "परिवार के साथ समय", "users"],
-    ["8:00 PM", "8:30 PM", "रात का खाना", "utensils"],
-    ["8:30 PM", "9:00 PM", "आराम", "coffee"],
-    ["9:00 PM", "9:20 PM", "Daily Test", "clipboard-check"],
-    ["9:20 PM", "9:30 PM", "Test Checking", "check-circle"],
-    ["9:30 PM", "10:00 PM", "सोने की तैयारी", "moon"],
-    ["10:00 PM", "10:00 PM", "सोना", "bed"]
-  ];
+ const sundayRoutine = [
+  ["7:20 AM", "8:20 AM", "Maths Revision", "calculator"],
+  ["8:20 AM", "8:35 AM", "Maths Test", "clipboard-check"],
+
+  ["8:35 AM", "9:35 AM", "Physics Revision", "atom"],
+  ["9:35 AM", "9:50 AM", "Physics Test", "clipboard-check"],
+
+  ["9:50 AM", "10:50 AM", "Chemistry Revision", "flask-conical"],
+  ["10:50 AM", "11:05 AM", "Chemistry Test", "clipboard-check"],
+
+  ["11:05 AM", "11:35 AM", "English", "book-open"],
+  ["11:35 AM", "11:45 AM", "English Test", "clipboard-check"],
+
+  ["11:45 AM", "12:15 PM", "English Grammar", "file-pen-line"],
+  ["12:15 PM", "12:25 PM", "Grammar Test", "clipboard-check"],
+
+  ["3:30 PM", "4:15 PM", "IT Part A / Part B", "laptop"],
+  ["4:15 PM", "4:30 PM", "IT Test", "clipboard-check"],
+
+  ["6:00 PM", "7:00 PM", "Weekly Revision", "book-open"],
+  ["9:00 PM", "9:30 PM", "Weekly Test और Checking", "clipboard-check"]
+];
 
   const routine = isSunday ? sundayRoutine : schoolRoutine;
   const progress = getDailyLifeProgress();
