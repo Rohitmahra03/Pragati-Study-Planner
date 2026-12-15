@@ -1279,9 +1279,9 @@ function renderTimetable() {
   ${subjectEstimates.map(item => `
     <div class="smart-subject-estimate-row">
       <span>
-        ${icons[item.subject] || "📘"}
-        ${item.subject}
-      </span>
+  <i data-lucide="${icons[item.subject] || "book-open"}"></i>
+  ${item.subject}
+</span>
 
       <div>
         <strong>${item.days} दिन</strong>
@@ -1323,8 +1323,8 @@ return `
           <div class="smart-routine-card">
             <div class="smart-routine-top">
               <span class="smart-subject-icon">
-                ${icons[subject] || "📘"}
-              </span>
+  <i data-lucide="${icons[subject] || "book-open"}"></i>
+</span>
               <span class="smart-subject-name">${subject}</span>
             </div>
 
