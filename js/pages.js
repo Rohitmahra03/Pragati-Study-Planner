@@ -2196,7 +2196,14 @@ function renderTest() {
             step="any"
             placeholder="अपने प्राप्त अंक लिखें"
           >
-
+<label>सामान्य टेस्ट के कुल अंक</label>
+<input
+  type="number"
+  id="testTotal"
+  min="0.01"
+  step="any"
+  placeholder="टेस्ट कितने अंकों का था?"
+>
           <button id="saveTest">
             <i data-lucide="save"></i>
             स्कोर सेव करें
@@ -2217,7 +2224,14 @@ function renderTest() {
                 step="any"
                 placeholder="Weekly प्राप्त अंक"
               >
-
+<label>साप्ताहिक टेस्ट के कुल अंक</label>
+<input
+  type="number"
+  id="weeklyTotal"
+  min="0.01"
+  step="any"
+  placeholder="Weekly टेस्ट कितने अंकों का था?"
+>
               <button id="saveWeeklyTest">
                 <i data-lucide="calendar-check"></i>
                 Weekly Marks सेव करें
