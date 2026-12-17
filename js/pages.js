@@ -607,7 +607,16 @@ function renderHome() {
           </div>
           <div class="hero-target">🎯</div>
         </section>
-
+<section class="backup-section" style="margin:20px 0;">
+  <div class="daily-progress-card">
+    <h3>🛡️ Data Backup</h3>
+    <p>अपनी पढ़ाई की पूरी Progress सुरक्षित रखें।</p>
+    <button onclick="downloadPragatiBackup()">
+      <i data-lucide="download"></i>
+      Download Data Backup
+    </button>
+  </div>
+</section>
 <section class="quick-actions-section">
   <div class="section-heading">
     <h2>⚡ Quick Actions</h2>
@@ -672,7 +681,33 @@ function renderHome() {
     </div>
   `;
  }
+function downloadPragatiBackup() {
+  const backupData = {
+    backupDate: new Date().toISOString(),
+    website: "Pragati Study Planner",
+    localStorage: Object.fromEntries(
+      Object.entries(localStorage)
+    )
+  };
 
+  const json = JSON.stringify(backupData, null, 2);
+
+  const blob = new Blob([json], {
+    type: "application/json"
+  });
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "pragati-data-backup.json";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+}
 function renderSimplePage(title, content) {
   pageContent.innerHTML = `
     <div class="app-layout">
