@@ -2322,11 +2322,14 @@ ${item.percentage !== undefined
 
   const weeklyButton = document.getElementById("saveWeeklyTest");
 
-  if (weeklyButton) {
+    if (weeklyButton) {
     weeklyButton.addEventListener("click", () => {
       saveScore("weeklyScore", "weeklyTotal", "weeklyMessage", "weekly");
     });
   }
+
+} // renderTest() समाप्त
+
 
 // Daily Life Routine Progress Storage
 
