@@ -2077,54 +2077,130 @@ function renderTest() {
   const scores = getData("pragatiScores", []);
   const validScores = Array.isArray(scores) ? scores : [];
 
+  
+  // सभी टेस्ट का हिसाब
   const numericScores = validScores
     .map(item => Number(item.score))
     .filter(score => Number.isFinite(score) && score >= 0);
 
   const totalTests = validScores.length;
 
-  const averageMarks = numericScores.length
-    ? (numericScores.reduce((sum, score) => sum + score, 0) / numericScores.length).toFixed(1)
+  const totalObtained = validScores.reduce(
+    (sum, item) => sum + (Number(item.score) || 0), 0
+  );
+
+  const totalOutOf = validScores.reduce(
+    (sum, item) => sum + (Number(item.total) || 0), 0
+  );
+
+  const averageMarks = totalTests
+    ? (totalObtained / totalTests).toFixed(1)
     : 0;
 
   const bestScore = numericScores.length
     ? Math.max(...numericScores)
     : 0;
 
-  const historyHTML = validScores.length
-    ? [...validScores].reverse().map((item, index) => {
-        const actualIndex = validScores.length - 1 - index;
+  // Subject के अनुसार कुल अंक
+  const subjectTotals = {};
 
-        return `
-          <div class="saved-mark-item">
-            <div class="mark-info">
-              <strong>${item.subject || "Subject नहीं मिला"}</strong>
-              <p>${item.type === "weekly" ? "Weekly Test" : "Regular Test"}</p>
-              <small>${item.date || "तारीख उपलब्ध नहीं"}</small>
-            </div>
+  validScores.forEach(item => {
+    const subject = item.subject || "अन्य";
 
-            <div class="mark-result">
-            <strong>${item.score} / ${item.total ?? "—"} अंक</strong>
+    if (!subjectTotals[subject]) {
+      subjectTotals[subject] = { score: 0, total: 0, tests: 0 };
+    }
 
-${item.percentage !== undefined
-  ? `<span class="mark-percentage">${item.percentage}%</span>`
-  : `<span class="mark-percentage">पुराना रिकॉर्ड</span>`
-}
-              <button class="delete-mark" data-index="${actualIndex}">
-                <i data-lucide="trash-2"></i>
-                Delete
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("")
-    : `
-      <div class="marks-empty">
-        <i data-lucide="notebook-pen"></i>
-        <h3>अभी कोई Marks सेव नहीं हैं</h3>
-        <p>अपना पहला टेस्ट देकर यहाँ उसका रिकॉर्ड बनाएँ।</p>
+    subjectTotals[subject].score += Number(item.score) || 0;
+    subjectTotals[subject].total += Number(item.total) || 0;
+    subjectTotals[subject].tests++;
+  });
+
+  // तारीख के अनुसार Marks समूह
+  const dateGroups = {};
+
+  validScores.forEach((item, index) => {
+    const date = item.date || "तारीख उपलब्ध नहीं";
+
+    if (!dateGroups[date]) {
+      dateGroups[date] = [];
+    }
+
+    dateGroups[date].push({ ...item, originalIndex: index });
+  });
+
+  // Subject-wise summary
+  const subjectSummaryHTML = Object.entries(subjectTotals)
+    .map(([subject, data]) => `
+      <div class="saved-mark-item">
+        <div class="mark-info">
+          <strong>${subject}</strong>
+          <small>${data.tests} टेस्ट</small>
+        </div>
+        <div class="mark-result">
+          <strong>${data.score} / ${data.total}</strong>
+        </div>
       </div>
-    `;
+    `).join("");
+
+  // Date-wise history
+  const historyHTML = Object.entries(dateGroups)
+    .reverse()
+    .map(([date, items]) => {
+
+      const bestInDay = [...items].sort(
+        (a, b) => Number(b.score) - Number(a.score)
+      )[0];
+
+      const dailyScore = items.reduce(
+        (sum, item) => sum + (Number(item.score) || 0), 0
+      );
+
+      const dailyTotal = items.reduce(
+        (sum, item) => sum + (Number(item.total) || 0), 0
+      );
+
+      return `
+        <details class="date-marks-group">
+          <summary>
+            <strong>📅 ${date}</strong>
+            <span>${dailyScore} / ${dailyTotal} अंक</span>
+          </summary>
+
+          <p class="best-day-score">
+            🏆 इस दिन सबसे ज्यादा अंक:
+            ${bestInDay.subject} — ${bestInDay.score} अंक
+          </p>
+
+          <div class="saved-marks-list">
+            ${items.map(item => `
+              <div class="saved-mark-item">
+                <div class="mark-info">
+                  <strong>${item.subject}</strong>
+                  <p>${item.type === "weekly" ? "Weekly Test" : "Regular Test"}</p>
+                </div>
+
+                <div class="mark-result">
+                  <strong>${item.score} / ${item.total ?? "—"}</strong>
+                  <span class="mark-percentage">
+                    ${item.percentage !== undefined
+                      ? item.percentage + "%"
+                      : "पुराना रिकॉर्ड"}
+                  </span>
+
+                  <button class="delete-mark"
+                    data-index="${item.originalIndex}">
+                    <i data-lucide="trash-2"></i>
+                    Delete
+                  </button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+      `;
+    }).join("");
+
 
   const pageContent = `
     <div class="test-dashboard">
@@ -2249,21 +2325,40 @@ ${item.percentage !== undefined
         </div>
       </div>
 
-      <div class="marks-history-card">
+    
+<div class="marks-history-card">
 
-        <div class="test-section-heading">
-          <div>
-            <h3>Saved Marks History</h3>
-            <p>तुम्हारे सभी सेव किए हुए टेस्ट के रिकॉर्ड।</p>
-          </div>
-          <i data-lucide="history"></i>
-        </div>
+  <div class="test-section-heading">
+    <div>
+      <h3>Saved Marks History</h3>
+      <p>तुम्हारे सभी सेव किए हुए टेस्ट के रिकॉर्ड।</p>
+    </div>
+<i data-lucide="chart-no-axes-combined"></i>
+  </div>
 
-        <div class="saved-marks-list">
-          ${historyHTML}
-        </div>
+  <div class="marks-total-summary">
+    <h4>कुल प्राप्त अंक</h4>
+    <h2>${totalObtained} / ${totalOutOf}</h2>
+    <p>सभी विषयों और टेस्ट का कुल हिसाब</p>
+  </div>
 
-      </div>
+  <div class="subject-marks-summary">
+    <h4>विषयवार कुल अंक</h4>
+    ${subjectSummaryHTML || "<p>अभी कोई रिकॉर्ड नहीं है।</p>"}
+  </div>
+
+  <details class="all-marks-history">
+   <summary>
+  <i data-lucide="calendar-days"></i>
+  तारीख के अनुसार पूरी Marks History देखें
+</summary>
+    <div class="saved-marks-list">
+      ${historyHTML || "<p>अभी कोई रिकॉर्ड नहीं है।</p>"}
+    </div>
+  </details>
+
+</div>
+
 
     </div>
   `;
@@ -2327,7 +2422,22 @@ ${item.percentage !== undefined
       saveScore("weeklyScore", "weeklyTotal", "weeklyMessage", "weekly");
     });
   }
+// Saved Marks Delete Event
+document.querySelectorAll(".delete-mark").forEach(button => {
+  button.addEventListener("click", () => {
+    const index = Number(button.dataset.index);
 
+    const savedScores = getData("pragatiScores", []);
+
+    if (!Array.isArray(savedScores)) return;
+
+    savedScores.splice(index, 1);
+
+    saveData("pragatiScores", savedScores);
+
+    renderTest();
+  });
+});
 } // renderTest() समाप्त
 
 
