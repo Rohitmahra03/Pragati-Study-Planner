@@ -2104,7 +2104,12 @@ function renderTest() {
             </div>
 
             <div class="mark-result">
-              <strong>${item.score} अंक</strong>
+            <strong>${item.score} / ${item.total ?? "—"} अंक</strong>
+
+${item.percentage !== undefined
+  ? `<span class="mark-percentage">${item.percentage}%</span>`
+  : `<span class="mark-percentage">पुराना रिकॉर्ड</span>`
+}
               <button class="delete-mark" data-index="${actualIndex}">
                 <i data-lucide="trash-2"></i>
                 Delete
@@ -2269,67 +2274,59 @@ function renderTest() {
     lucide.createIcons();
   }
 
-  function saveScore(scoreId, messageId, type) {
-    const subject = document.getElementById("testSubject").value;
-    const score = document.getElementById(scoreId).value;
-    const message = document.getElementById(messageId);
+  function saveScore(scoreId, totalId, messageId, type) {
+  const subject = document.getElementById("testSubject").value;
+  const score = Number(document.getElementById(scoreId).value);
+  const total = Number(document.getElementById(totalId).value);
+  const message = document.getElementById(messageId);
 
-    if (!subject) {
-      message.textContent = "पहले Subject चुनें।";
-      return;
-    }
-
-    if (
-      score === "" ||
-      !Number.isFinite(Number(score)) ||
-      Number(score) < 0
-    ) {
-      message.textContent = "कृपया सही अंक डालें।";
-      return;
-    }
-
-    const savedScores = getData("pragatiScores", []);
-
-    const safeScores = Array.isArray(savedScores)
-      ? savedScores
-      : [];
-
-    safeScores.push({
-      subject,
-      score: Number(score),
-      type,
-      date: today.toLocaleDateString("hi-IN")
-    });
-
-    saveData("pragatiScores", safeScores);
-    renderTest();
+  if (!subject) {
+    message.textContent = "पहले Subject चुनें।";
+    return;
   }
 
-  document.getElementById("saveTest").addEventListener("click", () => {
-    saveScore("testScore", "testMessage", "regular");
-  });
-
-  if (isSunday) {
-    document.getElementById("saveWeeklyTest").addEventListener("click", () => {
-      saveScore("weeklyScore", "weeklyMessage", "weekly");
-    });
+  if (
+    document.getElementById(scoreId).value === "" ||
+    document.getElementById(totalId).value === "" ||
+    !Number.isFinite(score) ||
+    !Number.isFinite(total) ||
+    total <= 0 ||
+    score < 0 ||
+    score > total
+  ) {
+    message.textContent = "सही अंक डालें। प्राप्त अंक कुल अंकों से अधिक नहीं हो सकते।";
+    return;
   }
 
-  document.querySelectorAll(".delete-mark").forEach(button => {
-    button.addEventListener("click", () => {
-      const index = Number(button.dataset.index);
-      const savedScores = getData("pragatiScores", []);
+  const savedScores = getData("pragatiScores", []);
+  const safeScores = Array.isArray(savedScores) ? savedScores : [];
 
-      if (index < 0 || index >= savedScores.length) return;
-
-      savedScores.splice(index, 1);
-      saveData("pragatiScores", savedScores);
-
-      renderTest();
-    });
+  safeScores.push({
+    subject,
+    score,
+    total,
+    percentage: Number(((score / total) * 100).toFixed(2)),
+    type,
+    date: today.toLocaleDateString("hi-IN")
   });
+
+  saveData("pragatiScores", safeScores);
+  renderTest();
 }
 
+// यहाँ Event Listener का कोड लगाना है
+
+  document.getElementById("saveTest").addEventListener("click", () => {
+    saveScore("testScore", "testTotal", "testMessage", "regular");
+  });
+
+  const weeklyButton = document.getElementById("saveWeeklyTest");
+
+  if (weeklyButton) {
+    weeklyButton.addEventListener("click", () => {
+      saveScore("weeklyScore", "weeklyTotal", "weeklyMessage", "weekly");
+    });
+  }
 
 // Daily Life Routine Progress Storage
 
@@ -2587,4 +2584,4 @@ if (typeof lucide !== "undefined") {
   lucide.createIcons();
 }
 }
-
+}
