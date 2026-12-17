@@ -2075,6 +2075,7 @@ function renderTest() {
   ).join("");
 
   const scores = getData("pragatiScores", []);
+  console.table(scores);
   const validScores = Array.isArray(scores) ? scores : [];
 
   
@@ -2161,7 +2162,7 @@ function renderTest() {
       );
 
       return `
-        <details class="date-marks-group">
+        <details class="date-marks-group" open>
           <summary>
             <strong>📅 ${date}</strong>
             <span>${dailyScore} / ${dailyTotal} अंक</span>
@@ -2427,9 +2428,15 @@ document.querySelectorAll(".delete-mark").forEach(button => {
   button.addEventListener("click", () => {
     const index = Number(button.dataset.index);
 
+    if (!confirm("क्या आप यह टेस्ट रिकॉर्ड हटाना चाहते हैं?")) {
+      return;
+    }
+
     const savedScores = getData("pragatiScores", []);
 
-    if (!Array.isArray(savedScores)) return;
+    if (!Array.isArray(savedScores) || index < 0 || index >= savedScores.length) {
+      return;
+    }
 
     savedScores.splice(index, 1);
 
@@ -2438,7 +2445,7 @@ document.querySelectorAll(".delete-mark").forEach(button => {
     renderTest();
   });
 });
-} // renderTest() समाप्त
+}// renderTest() समाप्त
 
 
 // Daily Life Routine Progress Storage
