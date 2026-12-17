@@ -4868,3 +4868,98 @@ button {
   object-fit: contain;
   display: block;
 }
+
+/* Marks History Redesign */
+
+.marks-total-summary {
+  background: #eef2ff;
+  padding: 20px;
+  border-radius: 14px;
+  margin: 18px 0;
+  text-align: center;
+}
+
+.marks-total-summary h2 {
+  font-size: 30px;
+  color: #4338ca;
+  margin: 10px 0;
+}
+
+.subject-marks-summary {
+  margin: 20px 0;
+}
+
+.subject-marks-summary h4 {
+  margin-bottom: 12px;
+}
+
+.all-marks-history {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+  background: #fff;
+}
+
+.all-marks-history summary,
+.date-marks-group summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.date-marks-group {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.date-marks-group summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.best-day-score {
+  background: #fef3c7;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+/* Professional Marks History Effects */
+
+.marks-history-card {
+  animation: fadeInUp 0.7s ease both;
+}
+
+.marks-total-summary {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.marks-total-summary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(67, 56, 202, 0.12);
+}
+
+.subject-marks-summary .saved-mark-item,
+.date-marks-group {
+  transition: all 0.3s ease;
+}
+
+.subject-marks-summary .saved-mark-item:hover,
+.date-marks-group:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.all-marks-history > summary {
+  padding: 12px;
+  color: #4338ca;
+  transition: background 0.3s ease;
+}
+
+.all-marks-history > summary:hover {
+  background: #eef2ff;
+  border-radius: 8px;
+}
