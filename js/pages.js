@@ -850,9 +850,12 @@ const percent = totalTopics
           const topics = chapterTopics[selected]?.[index] || [];
           const topicData = subjectData[index] || {};
 
-          const done = topics.filter(
-            (_, ti) => topicData[ti] === true
-          ).length;
+          const done = topics.filter((_, ti) => {
+  const topicId = `${selected}_${index}_${ti}`;
+
+  return permanentlyCompletedChapters[selected]?.includes(index) ||
+    unified[topicId]?.done === true;
+}).length;
 
           const isCompleted = topics.length > 0 && done === topics.length;
 const englishDone = topicData.__chapterDone === true;
