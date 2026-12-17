@@ -122,7 +122,45 @@ function saveSmartRoutineData(data) {
     JSON.stringify(data)
   );
 }
+// Chapters Page पर Topic tick बदलने पर आगे का Routine अपडेट करना
+function invalidateSmartRoutine() {
+  const data = getSmartRoutineData();
+  const today = getSmartToday();
 
+  Object.keys(data.records).forEach(date => {
+    if (date >= today) {
+      delete data.records[date];
+    }
+  });
+
+  saveSmartRoutineData(data);
+}
+
+// Chapters Page से पूरे किए गए Topics की पहचान
+
+function getCompletedSmartTopicCount(subject) {
+  const savedTopics = getData("pragatiTopics", {});
+  const chapters = chapterTopics[subject] || [];
+
+  let completedCount = 0;
+  const startChapter = subject === "Chemistry" ? 4 : 0;
+
+  for (let chapterIndex = startChapter; chapterIndex < chapters.length; chapterIndex++) {
+    const topics = chapters[chapterIndex] || [];
+
+    for (let topicIndex = 0; topicIndex < topics.length; topicIndex++) {
+      if (savedTopics[subject]?.[chapterIndex]?.[topicIndex]) {
+        completedCount++;
+      } else {
+        return completedCount;
+      }
+    }
+  }
+
+  return completedCount;
+}
+
+// Subject के सभी Topics की सूची बनाना
 function getSmartTopics(subject) {
   if (
     typeof chapterTopics !== "undefined" &&
@@ -130,7 +168,7 @@ function getSmartTopics(subject) {
   ) {
     const chapters = chapterTopics[subject];
 
-    // Chemistry के पहले 4 Chapters छोड़कर Chapter 5 से शुरू
+    // Chemistry के पहले 4 Chapters छोड़ना
     if (subject === "Chemistry") {
       return chapters.slice(4).flat();
     }
@@ -151,6 +189,30 @@ function getSmartTopics(subject) {
 
   return [];
 }
+
+function isSmartTopicCompleted(subject, topicIndex) {
+  const savedTopics = getData("pragatiTopics", {});
+  const chapters = chapterTopics[subject] || [];
+
+  const startChapter = subject === "Chemistry" ? 4 : 0;
+  let flatIndex = 0;
+
+  for (let chapterIndex = startChapter; chapterIndex < chapters.length; chapterIndex++) {
+    const topics = chapters[chapterIndex] || [];
+
+    for (let i = 0; i < topics.length; i++) {
+      if (flatIndex === topicIndex) {
+        return Boolean(savedTopics[subject]?.[chapterIndex]?.[i]);
+      }
+
+      flatIndex++;
+    }
+  }
+
+  return false;
+}
+
+
 // तारीख में एक दिन जोड़ना
 function addSmartDays(dateKey, daysToAdd) {
   const [year, month, day] = dateKey.split("-").map(Number);
@@ -227,6 +289,10 @@ if (dateKey < data.startDate) {
   const previous = previousRecord[subject];
 
         let nextIndex = previous?.nextIndex ?? 0;
+
+        const completedCount = getCompletedSmartTopicCount(subject);
+
+nextIndex = Math.max(nextIndex, completedCount);
         const carry = [];
 
         (previous?.tasks || []).forEach(task => {
@@ -256,6 +322,14 @@ if (dateKey < data.startDate) {
         if (!hasLargeTopic) {
           while (tasks.length < 3) {
             const topics = getSmartTopics(subject);
+
+
+while (
+  nextIndex < topics.length &&
+  isSmartTopicCompleted(subject, nextIndex)
+) {
+  nextIndex++;
+}
 
             if (nextIndex >= topics.length) break;
 
