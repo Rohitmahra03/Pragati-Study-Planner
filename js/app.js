@@ -351,7 +351,9 @@ function renderChapters() {
               topicCheckbox.checked;
 
             saveData("pragatiTopics", savedTopics);
-
+if (typeof invalidateSmartRoutine === "function") {
+  invalidateSmartRoutine();
+}
             renderChapters();
             renderProgressGraph();
           });
