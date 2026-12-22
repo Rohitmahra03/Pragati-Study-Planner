@@ -4963,3 +4963,86 @@ button {
   background: #eef2ff;
   border-radius: 8px;
 }
+.sidebar-motivation {
+  position: relative;
+  overflow: hidden;
+  margin: 18px 12px;
+  padding: 22px 16px;
+  text-align: center;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #172554, #1e40af);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(30, 64, 175, 0.22);
+}
+
+.motivation-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.14);
+  color: #facc15;
+}
+
+.motivation-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.sidebar-motivation h3 {
+  margin: 0 0 9px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sidebar-motivation p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #dbeafe;
+}
+
+.motivation-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.16);
+  font-size: 10px;
+  color: #bfdbfe;
+}
+.motivation-slogan {
+  font-size: 15px !important;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #ffffff !important;
+  letter-spacing: 0.3px;
+}
+/* Sidebar Motivation Visibility Fix */
+.sidebar-motivation {
+  display: block !important;
+  height: auto !important;
+  min-height: 190px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 18px 12px !important;
+}
+
+.sidebar-motivation .motivation-icon,
+.sidebar-motivation h3,
+.sidebar-motivation p,
+.sidebar-motivation .motivation-footer {
+  display: flex;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.sidebar-motivation h3,
+.sidebar-motivation p {
+  display: block !important;
+}
