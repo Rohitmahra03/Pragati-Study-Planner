@@ -238,12 +238,23 @@ function sidebar() {
 
       <div class="sidebar-spacer"></div>
 
-      <div class="sidebar-motivation">
-        <div class="motivation-icon">🏆</div>
-        <h3>You Can Do It!</h3>
-        <p>मेहनत आज,<br>सफलता कल!</p>
-      </div>
+  <div class="sidebar-motivation">
+  <div class="motivation-icon">
+    <i data-lucide="graduation-cap"></i>
+  </div>
 
+  <h3>Keep Growing!</h3>
+
+  <p class="motivation-slogan">
+    आज की मेहनत,<br>
+    कल की पहचान!
+  </p>
+
+  <div class="motivation-footer">
+    <i data-lucide="sparkles"></i>
+    <span>Your progress matters</span>
+  </div>
+</div>
       <div class="sidebar-footer">
         <span>✦</span> Pragati Study Planner
       </div>
@@ -1110,7 +1121,21 @@ function toggleEnglishChapterCompletion(chapterIndex, checked) {
     "pragatiChapterDailyProgress",
     JSON.stringify(data)
   );
+// English Chapter Progress को My Tasks से Sync करें
+const routine = getSmartRoutineForDate(today);
 
+if (routine?.English) {
+  routine.English.tasks.forEach(task => {
+    if (task.topicIndex === chapterIndex) {
+      task.done = checked;
+    }
+  });
+
+  const routineData = getSmartRoutineData();
+  routineData.records[today] = routine;
+
+  saveSmartRoutineData(routineData);
+}
   renderChapters();
 }
 
@@ -1618,7 +1643,7 @@ const totalSubjectTasks = tasks.length + extraTasks.length;
               }
 
               <div class="extra-tasks-heading">
-                ✍️ अतिरिक्त अभ्यास
+              <i data-lucide="notebook-pen"></i> अतिरिक्त अभ्यास
               </div>
 
               ${extraTasks.map((task, index) => {
@@ -1645,7 +1670,7 @@ const totalSubjectTasks = tasks.length + extraTasks.length;
     </div>
   `;
 
-  renderSimplePage("☑️ मेरे काम", content);
+ renderSimplePage('<i data-lucide="clipboard-check"></i> मेरे काम', content);
   lucide.createIcons();
 }
 
@@ -1910,7 +1935,7 @@ function renderProgress(historyDate = getSmartToday()) {
   `;
 
 
-  renderSimplePage("📈 मेरी प्रोग्रेस", pageContent);
+  renderSimplePage('<i data-lucide="chart-no-axes-combined"></i> मेरी प्रोग्रेस', pageContent);
 
   if (typeof lucide !== "undefined") {
     lucide.createIcons();
@@ -2364,7 +2389,7 @@ function renderTest() {
     </div>
   `;
 
-  renderSimplePage("📝 Test & Marks", pageContent);
+renderSimplePage('<i data-lucide="notebook-tabs"></i> Test & Marks', pageContent);
 
   if (typeof lucide !== "undefined") {
     lucide.createIcons();
