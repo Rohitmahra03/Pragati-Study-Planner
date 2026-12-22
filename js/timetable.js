@@ -136,11 +136,43 @@ function invalidateSmartRoutine() {
   saveSmartRoutineData(data);
 }
 
+function isEnglishChapterCompleted(chapterIndex) {
+  const dailyData = getChapterDailyData();
+  const dates = Object.keys(dailyData).sort().reverse();
+
+  for (const date of dates) {
+    const status =
+      dailyData[date]?.English?.[chapterIndex]?.__chapterDone;
+
+    if (typeof status === "boolean") {
+      return status;
+    }
+  }
+
+  return false;
+}
+
 // Chapters Page से पूरे किए गए Topics की पहचान
 
 function getCompletedSmartTopicCount(subject) {
-  const savedTopics = getData("pragatiTopics", {});
-  const chapters = chapterTopics[subject] || [];
+  if (subject === "English") {
+  let count = 0;
+
+  const chapters = chapterPlan.English || [];
+
+  for (let i = 0; i < chapters.length; i++) {
+    if (isEnglishChapterCompleted(i)) {
+      count++;
+    } else {
+      break;
+    }
+  }
+
+  return count;
+}
+
+const savedTopics = getData("pragatiTopics", {});
+const chapters = chapterTopics[subject] || [];
 
   let completedCount = 0;
   const startChapter = subject === "Chemistry" ? 4 : 0;
@@ -191,6 +223,10 @@ function getSmartTopics(subject) {
 }
 
 function isSmartTopicCompleted(subject, topicIndex) {
+
+  if (subject === "English") {
+  return isEnglishChapterCompleted(topicIndex);
+}
   const savedTopics = getData("pragatiTopics", {});
   const chapters = chapterTopics[subject] || [];
 
@@ -292,27 +328,28 @@ if (dateKey < data.startDate) {
 
         const completedCount = getCompletedSmartTopicCount(subject);
 
-nextIndex = Math.max(nextIndex, completedCount);
+nextIndex = subject === "English"
+  ? completedCount
+  : Math.max(nextIndex, completedCount);
         const carry = [];
 
         (previous?.tasks || []).forEach(task => {
-          if (!task.done) {
-            carry.push({
-              ...task,
-              done: false
-            });
-          } else if (
-            task.duration > 1 &&
-            task.part < task.duration
-          ) {
-            carry.push({
-              ...task,
-              part: task.part + 1,
-              done: false
-            });
-          }
-        });
-
+  if (!task.done) {
+    carry.push({
+      ...task,
+      done: false
+    });
+  } else if (
+    task.duration > 1 &&
+    task.part < task.duration
+  ) {
+    carry.push({
+      ...task,
+      part: task.part + 1,
+      done: false
+    });
+  }
+});
         const tasks = [...carry];
 
         const hasLargeTopic = tasks.some(
@@ -369,6 +406,10 @@ while (
 
 
 function isUnifiedSmartTaskDone(subject, task) {
+    // English Chapter Sync
+  if (subject === "English") {
+    return isEnglishChapterCompleted(task.topicIndex);
+  }
   // लंबे Topic का अधूरा भाग भी दिखाएँ
   if (
     task.done === true &&
@@ -425,6 +466,29 @@ function toggleSmartRoutineTopic(subject, taskIndex, checked) {
   if (!task) return;
 
   task.done = checked;
+  // English Chapter Progress को Sync करें
+if (subject === "English") {
+  const today = getTodayDateKey();
+  const chapterData = getChapterDailyData();
+
+  if (!chapterData[today]) chapterData[today] = {};
+  if (!chapterData[today].English) {
+    chapterData[today].English = {};
+  }
+
+  const chapterIndex = task.topicIndex;
+
+  if (!chapterData[today].English[chapterIndex]) {
+    chapterData[today].English[chapterIndex] = {};
+  }
+
+  chapterData[today].English[chapterIndex].__chapterDone = checked;
+
+  localStorage.setItem(
+    "pragatiChapterDailyProgress",
+    JSON.stringify(chapterData)
+  );
+}
   data.records[today] = record;
 
   // Shared Progress में topic की पहचान
@@ -460,7 +524,7 @@ function toggleSmartRoutineTopic(subject, taskIndex, checked) {
     unified[topicId] = {
       subject,
       topicId,
-      done: checked && task.part >= task.duration
+      done: checked
     };
 
     saveData("pragatiUnifiedTopicProgress", unified);
