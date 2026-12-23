@@ -1,4 +1,4 @@
-
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
@@ -5045,4 +5045,191 @@ button {
 .sidebar-motivation h3,
 .sidebar-motivation p {
   display: block !important;
+}
+
+
+
+/* Premium Total Marks Card */
+.marks-total-summary {
+  position: relative;
+  padding: 25px 20px !important;
+  border-radius: 18px !important;
+  text-align: center;
+  background: linear-gradient(135deg, #eef2ff, #f5f3ff) !important;
+  border: 1px solid #e0e7ff;
+}
+
+.marks-total-summary h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.marks-total-summary h2 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: #4338ca;
+  margin: 0;
+}
+
+.marks-total-summary p {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 9px;
+}
+
+.marks-total-percentage {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(22, 163, 74, 0.10);
+}
+
+@media (max-width: 500px) {
+  .marks-total-summary {
+    padding: 55px 12px 22px !important;
+  }
+
+  .marks-total-percentage {
+    top: 12px;
+    right: 12px;
+  }
+
+  .marks-total-summary h2 {
+    font-size: 26px;
+  }
+}
+/* Subject Percentage Badge */
+.subject-marks-summary .mark-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.subject-marks-summary .mark-percentage {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  border: 1px solid #c7d2fe;
+}
+.marks-total-summary h2 {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+}
+/* Premium Total Marks Highlight */
+.marks-total-summary h2 {
+  display: inline-block;
+  padding: 9px 22px !important;
+  margin: 8px 0 !important;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe) !important;
+  color: #3730a3 !important;
+  border: 1px solid #a5b4fc;
+  box-shadow: 0 4px 12px rgba(67, 56, 202, 0.12);
+}
+/* Premium Total Marks Bar */
+.marks-total-summary {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 22px !important;
+  border-radius: 20px !important;
+  text-align: center;
+  background: linear-gradient(120deg, #eef2ff 0%, #e0e7ff 50%, #f5f3ff 100%) !important;
+  border: 1px solid #c7d2fe !important;
+  box-shadow: 0 8px 24px rgba(67, 56, 202, 0.10);
+}
+
+.marks-total-summary::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.09);
+  top: -75px;
+  left: -45px;
+}
+
+.marks-total-summary h4 {
+  position: relative;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.marks-total-summary h2 {
+  position: relative;
+  display: inline-block;
+  padding: 10px 24px !important;
+  margin: 10px 0 !important;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4338ca, #6366f1) !important;
+  color: white !important;
+  font-weight: 800;
+  box-shadow: 0 5px 15px rgba(67, 56, 202, 0.22);
+}
+
+.marks-total-summary p {
+  position: relative;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.marks-total-percentage {
+  z-index: 2;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.13);
+}
+
+@media (max-width: 500px) {
+  .marks-total-summary {
+    padding: 60px 14px 24px !important;
+  }
+}
+/* Colorful Total Marks Bar */
+.marks-total-summary {
+  background: linear-gradient(
+    135deg,
+    #312e81 0%,
+    #4338ca 50%,
+    #6366f1 100%
+  ) !important;
+
+  border: 1px solid #6366f1 !important;
+  box-shadow: 0 10px 28px rgba(67, 56, 202, 0.25);
+}
+
+.marks-total-summary h4 {
+  color: #e0e7ff !important;
+}
+
+.marks-total-summary p {
+  color: #c7d2fe !important;
+}
+
+.marks-total-summary h2 {
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+}
+
+.marks-total-summary::before {
+  background: rgba(255, 255, 255, 0.08);
 }
