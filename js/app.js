@@ -28,18 +28,22 @@ function createElement(tag, className, textContent) {
 function updateClock() {
   const now = new Date();
 
-  const time = now.toLocaleTimeString("en-IN", {
+  const timeParts = new Intl.DateTimeFormat("en-IN", {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
     hour12: true
-  });
+  }).formatToParts(now);
+
+  const getPart = type =>
+    timeParts.find(part => part.type === type)?.value || "";
 
   const clock = document.getElementById("liveClock");
   const date = document.getElementById("liveDate");
 
   if (clock) {
-    clock.textContent = time;
+    clock.textContent =
+      `${getPart("hour")}:${getPart("minute")}:${getPart("second")}`;
   }
 
   if (date) {
