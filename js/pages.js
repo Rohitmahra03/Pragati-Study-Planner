@@ -1950,141 +1950,233 @@ function renderProgress(historyDate = getSmartToday()) {
     }
 
     new Chart(canvas, {
-      type: "bar",
+  type: "bar",
 
-      data: {
-        labels: progressData.map(item => item.subject),
+  data: {
+    labels: progressData.map(item => item.subject),
 
-        datasets: [{
-          label: "Progress (%)",
-          data: progressData.map(item => item.percent),
+    datasets: [{
+      label: "Progress",
+      data: progressData.map(item => item.percent),
 
-          backgroundColor: [
-            "#6366f1",
-            "#0ea5e9",
-            "#10b981",
-            "#f59e0b",
-            "#ec4899",
-            "#8b5cf6",
-            "#14b8a6"
-          ],
+      backgroundColor: [
+        "rgba(99, 102, 241, 0.88)",
+        "rgba(14, 165, 233, 0.88)",
+        "rgba(16, 185, 129, 0.88)",
+        "rgba(245, 158, 11, 0.88)",
+        "rgba(236, 72, 153, 0.88)",
+        "rgba(139, 92, 246, 0.88)",
+        "rgba(20, 184, 166, 0.88)"
+      ],
 
-          borderRadius: 9,
-          borderSkipped: false,
-          maxBarThickness: 48
-        }]
+      borderColor: [
+        "#6366f1", "#0ea5e9", "#10b981",
+        "#f59e0b", "#ec4899", "#8b5cf6", "#14b8a6"
+      ],
+
+      borderWidth: 1,
+      borderRadius: 12,
+      borderSkipped: false,
+      maxBarThickness: 42
+    }]
+  },
+
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+
+    animation: {
+      duration: 1000,
+      easing: "easeOutQuart"
+    },
+
+    layout: {
+      padding: {
+        top: 12,
+        right: 10
+      }
+    },
+
+    scales: {
+      y: {
+        beginAtZero: true,
+        max: 100,
+
+        ticks: {
+          stepSize: 20,
+          color: "#64748b",
+          font: {
+            size: 11,
+            weight: "600"
+          },
+          callback: value => value + "%"
+        },
+
+        grid: {
+          color: "rgba(148, 163, 184, 0.16)",
+          drawBorder: false
+        },
+
+        border: {
+          display: false
+        }
       },
 
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-
-        scales: {
-          y: {
-            beginAtZero: true,
-            max: 100,
-
-            ticks: {
-              stepSize: 20,
-              callback: value => value + "%"
-            },
-
-            grid: {
-              color: "#edf0f7"
-            }
-          },
-
-          x: {
-            grid: {
-              display: false
-            }
+      x: {
+        ticks: {
+          color: "#475569",
+          font: {
+            size: 11,
+            weight: "600"
           }
         },
 
-        plugins: {
-          legend: {
-            display: false
-          },
+        grid: {
+          display: false
+        },
 
-          tooltip: {
-            callbacks: {
-              label: context => `Progress: ${context.raw}%`
-            }
-          }
+        border: {
+          display: false
         }
       }
-    });
-  }
-    // LAST 7 DAYS PROGRESS CHART
+    },
 
-  const weeklyCanvas = document.getElementById("weeklyProgressChart");
+    plugins: {
+      legend: {
+        display: false
+      },
 
-  if (weeklyCanvas && typeof Chart !== "undefined") {
+      tooltip: {
+        backgroundColor: "#1e1b4b",
+        titleColor: "#ffffff",
+        bodyColor: "#e0e7ff",
+        padding: 12,
+        cornerRadius: 10,
+        displayColors: false,
 
-    if (typeof Chart.getChart === "function") {
-      const oldWeeklyChart = Chart.getChart(weeklyCanvas);
-
-      if (oldWeeklyChart) {
-        oldWeeklyChart.destroy();
+        callbacks: {
+          label: context => `Progress: ${context.raw}%`
+        }
       }
     }
+  }
+});}
 
-    new Chart(weeklyCanvas, {
-      type: "line",
+  const weeklyCanvas = document.getElementById("weeklyProgressChart");
+    // LAST 7 DAYS PROGRESS CHART
 
-      data: {
-        labels: weeklyHistory.map(item => {
-          const date = new Date(item.date + "T00:00:00");
+new Chart(weeklyCanvas, {
+  type: "line",
 
-          return date.toLocaleDateString("hi-IN", {
-            day: "numeric",
-            month: "short"
-          });
-        }),
+  data: {
+    labels: weeklyHistory.map(item => {
+      const date = new Date(item.date + "T00:00:00");
 
-        datasets: [{
-          label: "Daily Progress (%)",
-          data: weeklyHistory.map(item => item.percent),
+      return date.toLocaleDateString("hi-IN", {
+        day: "numeric",
+        month: "short"
+      });
+    }),
 
-          borderColor: "#6366f1",
-          backgroundColor: "rgba(99, 102, 241, 0.12)",
-          fill: true,
-          tension: 0.35,
-          pointRadius: 4
-        }]
+    datasets: [{
+      label: "Daily Progress (%)",
+      data: weeklyHistory.map(item => item.percent),
+
+      borderColor: "#6366f1",
+      backgroundColor: "rgba(99, 102, 241, 0.15)",
+      fill: true,
+      tension: 0.4,
+
+      borderWidth: 3,
+      pointRadius: 5,
+      pointHoverRadius: 8,
+      pointBackgroundColor: "#ffffff",
+      pointBorderColor: "#6366f1",
+      pointBorderWidth: 3,
+      pointHoverBackgroundColor: "#6366f1",
+      pointHoverBorderColor: "#ffffff",
+      pointHoverBorderWidth: 3
+    }]
+  },
+
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+
+    animation: {
+      duration: 1200,
+      easing: "easeOutQuart"
+    },
+
+    interaction: {
+      intersect: false,
+      mode: "index"
+    },
+
+    scales: {
+      y: {
+        beginAtZero: true,
+        max: 100,
+
+        ticks: {
+          stepSize: 20,
+          color: "#64748b",
+          font: {
+            size: 11,
+            weight: "600"
+          },
+          callback: value => value + "%"
+        },
+
+        grid: {
+          color: "rgba(148, 163, 184, 0.16)",
+          drawBorder: false
+        },
+
+        border: {
+          display: false
+        }
       },
 
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-
-        scales: {
-          y: {
-            beginAtZero: true,
-            max: 100,
-
-            ticks: {
-              stepSize: 20,
-              callback: value => value + "%"
-            }
-          },
-
-          x: {
-            grid: {
-              display: false
-            }
+      x: {
+        ticks: {
+          color: "#475569",
+          font: {
+            size: 11,
+            weight: "600"
           }
         },
 
-        plugins: {
-          legend: {
-            display: false
-          }
+        grid: {
+          display: false
+        },
+
+        border: {
+          display: false
         }
       }
-    });
+    },
+
+    plugins: {
+      legend: {
+        display: false
+      },
+
+      tooltip: {
+        backgroundColor: "#1e1b4b",
+        titleColor: "#ffffff",
+        bodyColor: "#e0e7ff",
+        padding: 12,
+        cornerRadius: 10,
+        displayColors: false,
+
+        callbacks: {
+          label: context => `Progress: ${context.raw}%`
+        }
+      }
+    }
   }
-}
+});}
 
 
 
@@ -2156,8 +2248,14 @@ function renderTest() {
   });
 
   // Subject-wise summary
-  const subjectSummaryHTML = Object.entries(subjectTotals)
-    .map(([subject, data]) => `
+ // Subject-wise summary with percentage
+const subjectSummaryHTML = Object.entries(subjectTotals)
+  .map(([subject, data]) => {
+    const percentage = data.total > 0
+      ? ((data.score / data.total) * 100).toFixed(2)
+      : "0.00";
+
+    return `
       <div class="saved-mark-item">
         <div class="mark-info">
           <strong>${subject}</strong>
@@ -2165,9 +2263,11 @@ function renderTest() {
         </div>
         <div class="mark-result">
           <strong>${data.score} / ${data.total}</strong>
+          <span class="mark-percentage">${percentage}%</span>
         </div>
       </div>
-    `).join("");
+    `;
+  }).join("");
 
   // Date-wise history
   const historyHTML = Object.entries(dateGroups)
@@ -2185,12 +2285,14 @@ function renderTest() {
       const dailyTotal = items.reduce(
         (sum, item) => sum + (Number(item.total) || 0), 0
       );
-
+const dailyPercentage = dailyTotal > 0
+  ? ((dailyScore / dailyTotal) * 100).toFixed(2)
+  : "0.00";
       return `
         <details class="date-marks-group" open>
           <summary>
             <strong>📅 ${date}</strong>
-            <span>${dailyScore} / ${dailyTotal} अंक</span>
+            <span>${dailyScore} / ${dailyTotal} अंक (${dailyPercentage}%)</span>
           </summary>
 
           <p class="best-day-score">
@@ -2362,11 +2464,17 @@ function renderTest() {
 <i data-lucide="chart-no-axes-combined"></i>
   </div>
 
-  <div class="marks-total-summary">
-    <h4>कुल प्राप्त अंक</h4>
-    <h2>${totalObtained} / ${totalOutOf}</h2>
-    <p>सभी विषयों और टेस्ट का कुल हिसाब</p>
-  </div>
+ <div class="marks-total-summary">
+  <span class="marks-total-percentage">
+    ${totalOutOf > 0
+      ? ((totalObtained / totalOutOf) * 100).toFixed(2)
+      : "0.00"}%
+  </span>
+
+  <h4>कुल प्राप्त अंक</h4>
+  <h2>${totalObtained} / ${totalOutOf}</h2>
+  <p>सभी विषयों और टेस्ट का कुल हिसाब</p>
+</div>
 
   <div class="subject-marks-summary">
     <h4>विषयवार कुल अंक</h4>
