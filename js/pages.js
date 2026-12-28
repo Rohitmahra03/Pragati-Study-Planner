@@ -15,6 +15,36 @@ const icons = {
 };
 
 
+const subjectColors = {
+  "Maths": {
+    bg: "#EDE9FE",
+    color: "#7C3AED"
+  },
+  "Physics": {
+    bg: "#CFFAFE",
+    color: "#0891B2"
+  },
+  "Chemistry": {
+    bg: "#D1FAE5",
+    color: "#059669"
+  },
+  "English": {
+    bg: "#FCE7F3",
+    color: "#DB2777"
+  },
+  "English Grammar": {
+    bg: "#FEF3C7",
+    color: "#D97706"
+  },
+  "IT Part A": {
+    bg: "#DBEAFE",
+    color: "#2563EB"
+  },
+  "IT Part B": {
+    bg: "#E0E7FF",
+    color: "#4F46E5"
+  }
+};
 const colors = [
   "blue", "purple", "green", "orange",
   "teal", "pink", "indigo"
@@ -765,9 +795,35 @@ function renderChapters() {
   const selectedDate =
     requestedDate && requestedDate <= today ? requestedDate : today;
 
-  const dailyData = getChapterDailyData();
-  const chapters = chapterPlan[selected] || [];
-  const subjectData = dailyData[selectedDate]?.[selected] || {};
+ const dailyData = getChapterDailyData();
+const chapters = chapterPlan[selected] || [];
+
+const subjectData = {
+  ...(dailyData[selectedDate]?.[selected] || {})
+};
+
+// English के पुराने completed chapters आगे के दिनों में भी दिखाएँ
+if (selected === "English") {
+
+  const dates = Object.keys(dailyData)
+    .filter(date => date <= selectedDate)
+    .sort();
+
+  dates.forEach(date => {
+    const dayData = dailyData[date]?.English || {};
+
+    Object.keys(dayData).forEach(index => {
+      const status = dayData[index]?.__chapterDone;
+
+      if (typeof status === "boolean") {
+        subjectData[index] = {
+          ...(subjectData[index] || {}),
+          __chapterDone: status
+        };
+      }
+    });
+  });
+}
 
   const isEnglish = selected === "English";
 
@@ -1364,7 +1420,7 @@ function renderTimetable() {
 
       
 return `
-  <details class="smart-day-section">
+  <details class="smart-day-section ${isToday ? "smart-day-today" : ""}">
     <summary class="smart-day-heading">
       <div>
         <h2>
@@ -1385,7 +1441,10 @@ return `
         return `
           <div class="smart-routine-card">
             <div class="smart-routine-top">
-              <span class="smart-subject-icon">
+              <span
+  class="smart-subject-icon"
+  style="background:${subjectColors[subject]?.bg || "#EDEBFF"}; color:${subjectColors[subject]?.color || "#6254c7"};"
+>
   <i data-lucide="${icons[subject] || "book-open"}"></i>
 </span>
               <span class="smart-subject-name">${subject}</span>
@@ -1415,10 +1474,14 @@ return `
                                 ${task.done ? "checked" : ""}
                                 onchange="toggleSmartRoutineTopic('${subject}', ${index}, this.checked)"
                               >
-                              <span>${task.done ? "पूरा हुआ" : "पूरा होने पर Tick करें"}</span>
+                             <span>
+  ${task.done
+    ? "✓ शानदार! Topic पूरा हुआ"
+    : "○ पूरा होने पर Tick करें"}
+</span>
                             </label>`
                           : `<div class="smart-future-label">
-                              ${task.done ? "✓ पूरा" : "आने वाला Topic"}
+                             ${task.done ? "✓ Topic पूरा हुआ" : "◷ आने वाला Topic"}
                             </div>`
                       }
                     </div>
