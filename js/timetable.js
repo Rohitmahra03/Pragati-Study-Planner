@@ -328,13 +328,17 @@ if (dateKey < data.startDate) {
 
         const completedCount = getCompletedSmartTopicCount(subject);
 
-nextIndex = subject === "English"
-  ? completedCount
-  : Math.max(nextIndex, completedCount);
+nextIndex = Math.max(nextIndex, completedCount);
     const carry = [];
 
 (previous?.tasks || []).forEach(task => {
-  if (!task.done) {
+  if (
+    !task.done &&
+    !(
+      subject === "English" &&
+      isSmartTopicCompleted("English", task.topicIndex)
+    )
+  ) {
     carry.push({
       ...task,
       duration: 1,
