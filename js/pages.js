@@ -2268,7 +2268,49 @@ const subjectSummaryHTML = Object.entries(subjectTotals)
       </div>
     `;
   }).join("");
+// TOP 10 BEST TEST DAYS RANKING
 
+const topDays = Object.entries(dateGroups)
+  .map(([date, items]) => {
+    const dailyScore = items.reduce(
+      (sum, item) => sum + (Number(item.score) || 0), 0
+    );
+
+    const dailyTotal = items.reduce(
+      (sum, item) => sum + (Number(item.total) || 0), 0
+    );
+
+    return {
+      date,
+      tests: items.length,
+      score: dailyScore,
+      total: dailyTotal,
+      percentage: dailyTotal > 0
+        ? (dailyScore / dailyTotal) * 100
+        : 0
+    };
+  })
+  .filter(day => day.tests >= 3 && day.total > 0)
+  .sort((a, b) => b.percentage - a.percentage)
+  .slice(0, 10);
+  const topDaysHTML = topDays.length
+  ? topDays.map((day, index) => `
+      <div class="top-day-rank-item">
+        <div class="top-day-rank-number">
+          #${index + 1}
+        </div>
+
+        <div class="top-day-rank-info">
+          <strong>${day.date}</strong>
+          <span>${day.tests} Tests | ${day.score} / ${day.total} अंक</span>
+        </div>
+
+        <div class="top-day-rank-percent">
+          ${day.percentage.toFixed(2)}%
+        </div>
+      </div>
+    `).join("")
+  : `<p>अभी 3 या उससे अधिक टेस्ट वाले दिन उपलब्ध नहीं हैं।</p>`;
   // Date-wise history
   const historyHTML = Object.entries(dateGroups)
     .reverse()
@@ -2424,6 +2466,11 @@ const dailyPercentage = dailyTotal > 0
             <div class="weekly-test-section">
               <h3>Weekly Test Marks</h3>
               <p>आज रविवार है। साप्ताहिक टेस्ट के अंक दर्ज करें।</p>
+              <label>Weekly Test का Subject चुनें</label>
+<select id="weeklySubject">
+  <option value="">-- Subject चुनें --</option>
+  ${subjectOptions}
+</select>
 
               <label>साप्ताहिक टेस्ट के प्राप्त अंक</label>
               <input
@@ -2453,7 +2500,29 @@ const dailyPercentage = dailyTotal > 0
         </div>
       </div>
 
-    
+   
+
+  <button class="top-ranking-toggle-btn" id="toggleTopRanking">
+  <i data-lucide="trophy"></i>
+  <span>Top 10 Best Test Days</span>
+  <i data-lucide="chevron-down"></i>
+</button>
+
+<div class="top-days-ranking-card" id="topDaysRanking" style="display: none;">
+
+  <div class="test-section-heading">
+    <div>
+      <h3>🏆 Top 10 Best Test Days</h3>
+      <p>कम से कम 3 टेस्ट वाले सबसे अच्छे दिन</p>
+    </div>
+    <i data-lucide="trophy"></i>
+  </div>
+
+  <div class="top-days-ranking-list">
+    ${topDaysHTML}
+  </div>
+
+</div>
 <div class="marks-history-card">
 
   <div class="test-section-heading">
@@ -2503,8 +2572,8 @@ renderSimplePage('<i data-lucide="notebook-tabs"></i> Test & Marks', pageContent
     lucide.createIcons();
   }
 
-  function saveScore(scoreId, totalId, messageId, type) {
-  const subject = document.getElementById("testSubject").value;
+  function saveScore(scoreId, totalId, messageId, type, subjectId) {
+  const subject = document.getElementById(subjectId).value;
   const score = Number(document.getElementById(scoreId).value);
   const total = Number(document.getElementById(totalId).value);
   const message = document.getElementById(messageId);
@@ -2546,16 +2615,46 @@ renderSimplePage('<i data-lucide="notebook-tabs"></i> Test & Marks', pageContent
 // यहाँ Event Listener का कोड लगाना है
 
   document.getElementById("saveTest").addEventListener("click", () => {
-    saveScore("testScore", "testTotal", "testMessage", "regular");
+    saveScore("testScore", "testTotal", "testMessage", "regular", "testSubject");
   });
 
   const weeklyButton = document.getElementById("saveWeeklyTest");
 
     if (weeklyButton) {
     weeklyButton.addEventListener("click", () => {
-      saveScore("weeklyScore", "weeklyTotal", "weeklyMessage", "weekly");
+      saveScore("weeklyScore", "weeklyTotal", "weeklyMessage", "weekly", "weeklySubject");
     });
   }
+
+  // Top 10 Ranking Toggle Event
+
+const rankingButton = document.getElementById("toggleTopRanking");
+const rankingContent = document.getElementById("topDaysRanking");
+
+if (rankingButton && rankingContent) {
+  rankingButton.addEventListener("click", () => {
+
+    const isHidden = rankingContent.style.display === "none";
+
+    rankingContent.style.display = isHidden ? "block" : "none";
+
+    const arrow = rankingButton.querySelector(
+      '[data-lucide="chevron-down"], [data-lucide="chevron-up"]'
+    );
+
+    if (arrow) {
+      arrow.setAttribute(
+        "data-lucide",
+        isHidden ? "chevron-up" : "chevron-down"
+      );
+    }
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+  });
+}
 // Saved Marks Delete Event
 document.querySelectorAll(".delete-mark").forEach(button => {
   button.addEventListener("click", () => {
