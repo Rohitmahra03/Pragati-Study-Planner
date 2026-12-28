@@ -331,21 +331,14 @@ if (dateKey < data.startDate) {
 nextIndex = subject === "English"
   ? completedCount
   : Math.max(nextIndex, completedCount);
-        const carry = [];
+    const carry = [];
 
-        (previous?.tasks || []).forEach(task => {
+(previous?.tasks || []).forEach(task => {
   if (!task.done) {
     carry.push({
       ...task,
-      done: false
-    });
-  } else if (
-    task.duration > 1 &&
-    task.part < task.duration
-  ) {
-    carry.push({
-      ...task,
-      part: task.part + 1,
+      duration: 1,
+      part: 1,
       done: false
     });
   }
@@ -646,7 +639,7 @@ function getSmartEstimatedDays(subject) {
     if (!hasLargeTopic) {
       while (tasks.length < 3 && nextIndex < topics.length) {
         const topic = topics[nextIndex];
-        const duration = getSmartTopicDuration(topic);
+       const duration = 1;
 
         tasks.push({
           topic,
