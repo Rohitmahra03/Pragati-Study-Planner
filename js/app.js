@@ -24,7 +24,6 @@ function createElement(tag, className, textContent) {
 }
 
 // लाइव घड़ी और तारीख
-// लाइव घड़ी और तारीख
 function updateClock() {
   const now = new Date();
 
