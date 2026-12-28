@@ -1985,6 +1985,7 @@ button {
   color: #9ca3af;
 }
 
+
 /* =================================
    SMART ROUTINE PREMIUM DESIGN
 ================================= */
@@ -1997,59 +1998,85 @@ button {
 }
 
 .smart-routine-card {
-  background: #ffffff;
-  border: 1px solid #e8eaf2;
-  border-radius: 18px;
-  padding: 22px;
+  background: linear-gradient(145deg, #ffffff, #fafaff);
+  border: 1px solid #e5e7f2;
+  border-radius: 19px;
+  padding: 21px;
   box-shadow: 0 5px 18px rgba(30, 41, 80, 0.05);
-  transition: all 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   overflow: hidden;
 }
 
+.smart-routine-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #7770e8, #a78bfa);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
 .smart-routine-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 25px rgba(30, 41, 80, 0.09);
-  border-color: #a5a0ff;
+  box-shadow: 0 12px 26px rgba(30, 41, 80, 0.10);
+  border-color: #b9b5f5;
+}
+
+.smart-routine-card:hover::before {
+  opacity: 1;
 }
 
 .smart-routine-card.routine-done {
-  background: #f0fdf7;
+  background: linear-gradient(145deg, #f0fdf7, #ffffff);
   border-color: #86efac;
 }
 
 .smart-routine-top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 13px;
+  margin-bottom: 19px;
 }
 
 .smart-subject-icon {
-  width: 43px;
-  height: 43px;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f0efff;
-  border-radius: 13px;
-  font-size: 21px;
+  background: #EDE9FE;
+color: #7C3AED;
+border: 1px solid transparent;
+  border-radius: 15px;
+}
+
+.smart-subject-icon i,
+.smart-subject-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.2;
 }
 
 .smart-subject-name {
   flex: 1;
   font-size: 16px;
-  font-weight: 700;
-  color: #172554;
+  font-weight: 750;
+  color: #20294b;
+  letter-spacing: -0.2px;
 }
 
 .smart-status {
   padding: 6px 12px;
   border-radius: 20px;
-  background: #fff7ed;
-  color: #c2410c;
-  font-size: 12px;
-  font-weight: 700;
+  background: #fff3e8;
+  color: #c15b17;
+  font-size: 11px;
+  font-weight: 750;
 }
 
 .routine-done .smart-status {
@@ -2060,17 +2087,19 @@ button {
 .smart-topic {
   min-height: 55px;
   padding: 15px;
-  background: #f8f9ff;
-  border-radius: 12px;
-  color: #334155;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.7;
-  margin-bottom: 17px;
+  background: #f5f6ff;
+  border: 1px solid #eceeff;
+  border-radius: 13px;
+  color: #303c5d;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.75;
+  margin-bottom: 16px;
 }
 
 .routine-done .smart-topic {
   background: #dcfce7;
+  border-color: #bbf7d0;
   color: #166534;
 }
 
@@ -2082,8 +2111,8 @@ button {
   border-top: 1px solid #edf0f5;
   cursor: pointer;
   color: #475569;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 650;
 }
 
 .smart-check-row input {
@@ -2096,9 +2125,10 @@ button {
 .routine-note {
   margin-top: 22px;
   padding: 17px 20px;
-  background: #f0efff;
+  background: linear-gradient(120deg, #f0efff, #f7f6ff);
   color: #5145b5;
-  border-radius: 13px;
+  border: 1px solid #e5e1ff;
+  border-radius: 14px;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -2106,101 +2136,151 @@ button {
 @media (max-width: 900px) {
   .smart-routine-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
 }
 
 @media (max-width: 500px) {
   .smart-routine-card {
-    padding: 16px;
+    padding: 15px;
   }
 
   .smart-subject-name {
     font-size: 14px;
   }
+
+  .smart-subject-icon {
+    width: 41px;
+    height: 41px;
+  }
 }
-/* 7 DAYS SMART ROUTINE DESIGN */
+
+
+/* 7 DAYS SMART ROUTINE - PREMIUM DESIGN */
 
 .smart-day-section {
-  margin-top: 30px;
-  padding: 22px;
-  background: #f8f9ff;
-  border: 1px solid #e6e8f2;
-  border-radius: 20px;
+  margin-top: 22px;
+  padding: 20px;
+  background: linear-gradient(145deg, #ffffff, #f5f6ff);
+  border: 1px solid #e2e5f3;
+  border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(40, 50, 100, 0.05);
+  transition: all 0.25s ease;
+}
+
+.smart-day-section:hover {
+  border-color: #c7c9f5;
+  box-shadow: 0 8px 22px rgba(65, 70, 150, 0.10);
+  transform: translateY(-2px);
 }
 
 .smart-day-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 14px;
+  margin-bottom: 18px;
 }
 
 .smart-day-heading h2 {
-  font-size: 20px;
+  font-size: 19px;
+  font-weight: 750;
   color: #252b55;
-  margin-bottom: 5px;
+  margin: 0 0 6px;
+  line-height: 1.4;
 }
 
 .smart-day-heading p {
-  color: #778099;
+  color: #7b829b;
   font-size: 13px;
+  margin: 0;
 }
 
 .smart-day-badge {
-  padding: 8px 14px;
+  padding: 7px 13px;
   border-radius: 30px;
-  background: #e8e7ff;
+  background: #ecebff;
   color: #6254c7;
-  font-size: 13px;
-  font-weight: 700;
+  border: 1px solid #dedcff;
+  font-size: 12px;
+  font-weight: 750;
   white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(98, 84, 199, 0.08);
 }
 
 .smart-topic-item {
-  padding: 13px;
+  padding: 15px;
   margin-bottom: 12px;
-  border: 1px solid #e9ebf3;
-  border-radius: 13px;
+  border: 1px solid #e7e9f2;
+  border-radius: 14px;
   background: #ffffff;
+  box-shadow: 0 2px 7px rgba(30, 40, 90, 0.03);
+  transition: all 0.2s ease;
+}
+
+.smart-topic-item:hover {
+  border-color: #c9cafa;
+  box-shadow: 0 5px 12px rgba(50, 60, 130, 0.07);
 }
 
 .smart-topic-item.routine-done {
-  background: #effcf5;
+  background: linear-gradient(135deg, #f0fff6, #e8fbf0);
   border-color: #a7e8c1;
 }
 
 .smart-part-label {
   display: inline-block;
   margin: 0 0 10px;
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 20px;
-  background: #fff1d6;
-  color: #9a5b08;
-  font-size: 12px;
-  font-weight: 700;
+  background: #fff3dc;
+  color: #a26008;
+  font-size: 11px;
+  font-weight: 750;
 }
 
 .smart-future-label {
-  padding-top: 10px;
+  padding-top: 12px;
   color: #64748b;
   font-size: 13px;
   font-weight: 600;
 }
 
 .smart-topic-item .smart-check-row {
-  margin-top: 8px;
+  margin-top: 9px;
 }
 
 @media (max-width: 600px) {
   .smart-day-section {
+    margin-top: 16px;
     padding: 14px;
+    border-radius: 15px;
+  }
+
+  .smart-day-heading {
+    gap: 8px;
+    margin-bottom: 14px;
   }
 
   .smart-day-heading h2 {
-    font-size: 17px;
+    font-size: 16px;
+  }
+
+  .smart-day-heading p {
+    font-size: 12px;
+  }
+
+  .smart-day-badge {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .smart-topic-item {
+    padding: 12px;
+    border-radius: 12px;
   }
 }
+
 /* SMART SYLLABUS ESTIMATOR */
 
 
@@ -5343,4 +5423,57 @@ button {
   .top-day-rank-percent {
     font-size: 14px;
   }
+}
+
+/* TODAY SMART ROUTINE HIGHLIGHT */
+
+.smart-day-section.smart-day-today {
+  background: linear-gradient(135deg, #f0f2ff, #ffffff);
+  border: 2px solid #8585ed;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.12);
+}
+
+.smart-day-section.smart-day-today > summary {
+  background: linear-gradient(100deg, #e8eaff, #f7f7ff);
+  border-radius: 13px;
+  padding: 12px;
+}
+
+.smart-day-section.smart-day-today .smart-day-badge {
+  background: #6254d7;
+  color: #ffffff;
+  border-color: #6254d7;
+  box-shadow: 0 3px 9px rgba(98, 84, 215, 0.2);
+}
+
+/* SMART ROUTINE TASK STATUS */
+
+.smart-topic-item.routine-done {
+  background: linear-gradient(135deg, #effcf5, #ffffff);
+  border: 1px solid #a7e8c1;
+  border-left: 4px solid #22c55e;
+  border-radius: 14px;
+}
+
+.smart-topic-item.routine-done .smart-topic {
+  color: #166534;
+  font-weight: 700;
+}
+
+.smart-topic-item.routine-done .smart-check-row {
+  color: #15803d;
+  border-top-color: #ccefd9;
+}
+
+.smart-future-label {
+  background: #f0f5ff;
+  color: #526b9c;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.smart-part-label {
+  border: 1px solid #f5dfb7;
 }
