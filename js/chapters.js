@@ -55,9 +55,16 @@ const chapterPlan = {
     "Silk Road",
     "A Photograph",
     "The Laburnum Top",
-    "The Voice of the Rain",
-    "Childhood",
-    "Father to Son"
+   "The Voice of the Rain",
+"Childhood",
+"Father to Son",
+
+// Snapshot Book
+"The Summer of the Beautiful White Horse",
+"The Address",
+"Mother's Day",
+"Birth",
+"The Tale of Melon City"
   ],
 
   "English Grammar": [
