@@ -5233,3 +5233,114 @@ button {
 .marks-total-summary::before {
   background: rgba(255, 255, 255, 0.08);
 }
+/* TOP 10 BEST TEST DAYS RANKING */
+
+.top-days-ranking-card {
+  background: linear-gradient(135deg, #1e1b4b, #4338ca, #6366f1);
+  border: 1px solid #6366f1;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 28px rgba(67, 56, 202, 0.18);
+}
+
+.top-days-ranking-card .test-section-heading h3 {
+  color: #ffffff;
+  font-size: 19px;
+}
+
+.top-days-ranking-card .test-section-heading p {
+  color: #c7d2fe;
+}
+
+.top-days-ranking-card .test-section-heading > i {
+  color: #fbbf24;
+  font-size: 28px;
+}
+
+.top-days-ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.top-day-rank-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: 0.25s ease;
+}
+
+.top-day-rank-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.top-day-rank-number {
+  min-width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.top-day-rank-item:first-child .top-day-rank-number {
+  background: #fbbf24;
+  color: #78350f;
+}
+
+.top-day-rank-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.top-day-rank-info strong {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.top-day-rank-info span {
+  color: #c7d2fe;
+  font-size: 12px;
+}
+
+.top-day-rank-percent {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.top-days-ranking-list > p {
+  color: #e0e7ff;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (max-width: 480px) {
+  .top-days-ranking-card {
+    padding: 16px;
+  }
+
+  .top-day-rank-item {
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .top-day-rank-percent {
+    font-size: 14px;
+  }
+}
