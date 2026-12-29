@@ -94,13 +94,24 @@ function getSubjectProgress(subject) {
   const today = getTodayDateKey();
   const subjectData = dailyData[today]?.[subject] || {};
 
-  if (subject === "English") {
-    chapters.forEach((chapter, index) => {
-      if (subjectData[index]?.__chapterDone === true) {
-        completedIndexes.add(index);
-      }
-    });
-  } else {
+ if (subject === "English") {
+  const dates = Object.keys(dailyData)
+    .filter(date => date <= today)
+    .sort()
+    .reverse();
+
+  chapters.forEach((chapter, index) => {
+    const latestStatus = dates
+      .map(date => dailyData[date]?.English?.[index]?.__chapterDone)
+      .find(status => typeof status === "boolean");
+
+    if (latestStatus === true) {
+      completedIndexes.add(index);
+    }
+  });
+}
+  
+  else {
     // Chemistry के पहले 4 Chapters पहले से पूरे हैं
     const startChapter = isChemistry ? 4 : 0;
 
