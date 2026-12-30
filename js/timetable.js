@@ -138,7 +138,12 @@ function invalidateSmartRoutine() {
 
 function isEnglishChapterCompleted(chapterIndex) {
   const dailyData = getChapterDailyData();
-  const dates = Object.keys(dailyData).sort().reverse();
+  const today = getTodayDateKey();
+
+  const dates = Object.keys(dailyData)
+    .filter(date => date <= today)
+    .sort()
+    .reverse();
 
   for (const date of dates) {
     const status =
@@ -154,44 +159,42 @@ function isEnglishChapterCompleted(chapterIndex) {
 
 // Chapters Page से पूरे किए गए Topics की पहचान
 
-function getCompletedSmartTopicCount(subject) {
-  if (subject === "English") {
-  let count = 0;
+function migrateEnglishRoutineToOnePerDay(data) {
+  const today = getSmartToday();
 
-  const chapters = chapterPlan.English || [];
+  if (data.englishDailyLimitVersion === 1) return;
 
-  for (let i = 0; i < chapters.length; i++) {
-    if (isEnglishChapterCompleted(i)) {
-      count++;
-    } else {
-      break;
+  const previousDate = addSmartDays(today, -1);
+  const previous = data.records[previousDate];
+
+  if (previous?.English) {
+    const tasks = previous.English.tasks || [];
+    const firstPending = tasks.find(task => !task.done);
+
+    if (firstPending) {
+      previous.English.tasks = [
+        ...tasks.filter(
+          task => task.done &&
+          task.topicIndex < firstPending.topicIndex
+        ),
+        firstPending
+      ];
+
+      previous.English.nextIndex =
+        firstPending.topicIndex + 1;
     }
   }
 
-  return count;
-}
-
-const savedTopics = getData("pragatiTopics", {});
-const chapters = chapterTopics[subject] || [];
-
-  let completedCount = 0;
-  const startChapter = subject === "Chemistry" ? 4 : 0;
-
-  for (let chapterIndex = startChapter; chapterIndex < chapters.length; chapterIndex++) {
-    const topics = chapters[chapterIndex] || [];
-
-    for (let topicIndex = 0; topicIndex < topics.length; topicIndex++) {
-      if (savedTopics[subject]?.[chapterIndex]?.[topicIndex]) {
-        completedCount++;
-      } else {
-        return completedCount;
-      }
+  Object.keys(data.records).forEach(date => {
+    if (date >= today && data.records[date].English) {
+      delete data.records[date].English;
     }
-  }
+  });
 
-  return completedCount;
+  data.englishDailyLimitVersion = 1;
+
+  saveSmartRoutineData(data);
 }
-
 // Subject के सभी Topics की सूची बनाना
 function getSmartTopics(subject) {
   if (
@@ -262,136 +265,174 @@ function addSmartDays(dateKey, daysToAdd) {
     String(date.getDate()).padStart(2, "0")
   ].join("-");
 }
+function getCompletedSmartTopicCount(subject) {
 
+  if (subject === "English") {
+    let count = 0;
+    const chapters = chapterPlan.English || [];
+
+    for (let i = 0; i < chapters.length; i++) {
+      if (isEnglishChapterCompleted(i)) {
+        count++;
+      } else {
+        break;
+      }
+    }
+
+    return count;
+  }
+
+  const savedTopics = getData("pragatiTopics", {});
+  const chapters = chapterTopics[subject] || [];
+
+  let completedCount = 0;
+  const startChapter = subject === "Chemistry" ? 4 : 0;
+
+  for (
+    let chapterIndex = startChapter;
+    chapterIndex < chapters.length;
+    chapterIndex++
+  ) {
+    const topics = chapters[chapterIndex] || [];
+
+    for (let topicIndex = 0; topicIndex < topics.length; topicIndex++) {
+      if (savedTopics[subject]?.[chapterIndex]?.[topicIndex]) {
+        completedCount++;
+      } else {
+        return completedCount;
+      }
+    }
+  }
+
+  return completedCount;
+}
 // किसी तारीख का Routine बनाना
 
 function getSmartRoutineForDate(dateKey) {
   const data = getSmartRoutineData();
-// पुराने IT Part B के Routine को भी नियंत्रित करें
-Object.keys(data.records).forEach(date => {
-  const record = data.records[date];
 
-  if (record["IT Part B"]) {
-    const partA = record["IT Part A"];
-    const partATopics = getSmartTopics("IT Part A");
+  migrateEnglishRoutineToOnePerDay(data);
 
-    const partACompleted =
-      partA &&
-      partA.nextIndex >= partATopics.length &&
-      (partA.tasks || []).every(task => task.done);
+  // सभी पुराने Tasks की Duration और Part ठीक करें
+  Object.keys(data.records).forEach(date => {
+    const record = data.records[date];
 
-    if (!partACompleted) {
-      record["IT Part B"] = {
-        tasks: [],
-        nextIndex: 0
-      };
-    }
+    subjects.forEach(subject => {
+      const subjectRecord = record[subject];
+
+      if (subjectRecord && Array.isArray(subjectRecord.tasks)) {
+        subjectRecord.tasks.forEach(task => {
+          task.duration = 1;
+          task.part = 1;
+        });
+      }
+    });
+  });
+
+  if (dateKey < data.startDate) {
+    return null;
   }
-});
-if (dateKey < data.startDate) {
-  return null;
-}
 
   let currentDate = data.startDate;
 
   while (currentDate <= dateKey) {
+
     if (!data.records[currentDate]) {
-      const previousDate = addSmartDays(currentDate, -1);
-      const previousRecord = data.records[previousDate] || {};
-
-      const dailyRecord = {};
-
-      subjects.forEach(subject => {
-
-  // IT Part B तभी शुरू होगा जब IT Part A पूरा हो
-  if (subject === "IT Part B") {
-    const partA = previousRecord["IT Part A"];
-    const partATopics = getSmartTopics("IT Part A");
-
-    const partACompleted =
-      partA &&
-      partA.nextIndex >= partATopics.length &&
-      (partA.tasks || []).every(task => task.done);
-
-    if (!partACompleted) {
-      dailyRecord[subject] = {
-        tasks: [],
-        nextIndex: 0
-      };
-      return;
+      data.records[currentDate] = {};
     }
-  }
 
-  const previous = previousRecord[subject];
+    const dailyRecord = data.records[currentDate];
 
-        let nextIndex = previous?.nextIndex ?? 0;
+    const previousDate = addSmartDays(currentDate, -1);
+    const previousRecord = data.records[previousDate] || {};
 
-        const completedCount = getCompletedSmartTopicCount(subject);
+    subjects.forEach(subject => {
 
-nextIndex = Math.max(nextIndex, completedCount);
-    const carry = [];
+      // पहले से मौजूद Subject का रिकॉर्ड सुरक्षित रखें
+      if (dailyRecord[subject]) return;
 
-(previous?.tasks || []).forEach(task => {
-  if (
-    !task.done &&
-    !(
-      subject === "English" &&
-      isSmartTopicCompleted("English", task.topicIndex)
-    )
-  ) {
-    carry.push({
-      ...task,
-      duration: 1,
-      part: 1,
-      done: false
-    });
-  }
-});
-        const tasks = [...carry];
+      // IT Part B की शर्त
+      if (subject === "IT Part B") {
+        const partA = previousRecord["IT Part A"];
+        const partATopics = getSmartTopics("IT Part A");
 
-        const hasLargeTopic = tasks.some(
-          task => task.duration > 1
-        );
+        const partACompleted =
+          partA &&
+          partA.nextIndex >= partATopics.length &&
+          (partA.tasks || []).every(task => task.done);
 
-        if (!hasLargeTopic) {
-          while (tasks.length < 3) {
-            const topics = getSmartTopics(subject);
-
-
-while (
-  nextIndex < topics.length &&
-  isSmartTopicCompleted(subject, nextIndex)
-) {
-  nextIndex++;
-}
-
-            if (nextIndex >= topics.length) break;
-
-            const topic = topics[nextIndex];
-            const duration = getSmartTopicDuration(topic);
-
-            tasks.push({
-              topic,
-              topicIndex: nextIndex,
-              part: 1,
-              duration,
-              done: false
-            });
-
-            nextIndex++;
-
-            if (duration > 1) break;
-          }
+        if (!partACompleted) {
+          dailyRecord[subject] = {
+            tasks: [],
+            nextIndex: 0
+          };
+          return;
         }
+      }
 
-        dailyRecord[subject] = {
-          tasks,
-          nextIndex
-        };
+      const previous = previousRecord[subject];
+
+      let nextIndex = previous?.nextIndex ?? 0;
+
+      const completedCount =
+        getCompletedSmartTopicCount(subject);
+
+      nextIndex = Math.max(nextIndex, completedCount);
+
+      const carry = [];
+
+      (previous?.tasks || []).forEach(task => {
+        if (
+          !task.done &&
+          !(
+            subject === "English" &&
+            isSmartTopicCompleted("English", task.topicIndex)
+          )
+        ) {
+          carry.push({
+            ...task,
+            duration: 1,
+            part: 1,
+            done: false
+          });
+        }
       });
 
-      data.records[currentDate] = dailyRecord;
-    }
+      const tasks = [...carry];
+
+      const topics = getSmartTopics(subject);
+
+      const dailyLimit = subject === "English" ? 1 : 3;
+
+      while (tasks.length < dailyLimit) {
+
+        while (
+          nextIndex < topics.length &&
+          isSmartTopicCompleted(subject, nextIndex)
+        ) {
+          nextIndex++;
+        }
+
+        if (nextIndex >= topics.length) break;
+
+        const topic = topics[nextIndex];
+
+        tasks.push({
+          topic,
+          topicIndex: nextIndex,
+          part: 1,
+          duration: 1,
+          done: false
+        });
+
+        nextIndex++;
+      }
+
+      dailyRecord[subject] = {
+        tasks,
+        nextIndex
+      };
+    });
 
     currentDate = addSmartDays(currentDate, 1);
   }
@@ -563,32 +604,7 @@ function formatSmartDate(dateKey) {
 }
 // SMART TOPIC DURATION ESTIMATOR
 function getSmartTopicDuration(topic) {
-  const text = String(topic).toLowerCase();
-
-  const largeTopicKeywords = [
-    "सिद्धांत",
-    "प्रमेय",
-    "अवकलन",
-    "समाकलन",
-    "संकरण",
-    "ऊष्मागतिकी",
-    "प्रायिकता",
-    "प्रोग्रामिंग",
-    "प्रक्षेप्य गति",
-    "त्रिकोणमितीय सर्वसमिकाएँ",
-    "रासायनिक आबंधन",
-    "विस्तृत",
-    "विश्लेषण"
-  ];
-
-  if (largeTopicKeywords.some(word => text.includes(word))) {
-    return 3;
-  }
-
-  if (text.length >= 35) {
-    return 2;
-  }
-
+  
   return 1;
 }
 
