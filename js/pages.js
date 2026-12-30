@@ -296,16 +296,40 @@ function sidebar() {
     <span>Your progress matters</span>
   </div>
 </div>
-      <div class="sidebar-footer">
-        <span>✦</span> Pragati Study Planner
-      </div>
+    
+
+<div class="sidebar-footer">
+  <span>✦</span> Pragati Study Planner
+</div>
 
     </aside>
   `;
 }
 
+// LIGHT MODE ONLY
+function toggleTheme() {
+  document.body.classList.remove("dark-mode");
+  localStorage.setItem("pragatiTheme", "light");
+  updateThemeButton();
+}
+
+// THEME BUTTON UPDATE - LIGHT MODE ONLY
+function updateThemeButton() {
+  const btn = document.getElementById("themeToggleBtn");
+  if (!btn) return;
+
+  btn.innerHTML =
+    '<i data-lucide="sun"></i><span>Light Mode</span>';
+
+  if (window.lucide) lucide.createIcons();
+}
 
 
+console.log(
+  "THEME CHECK:",
+  localStorage.getItem("pragatiTheme"),
+  document.body.className
+);
 
 
 function header() {
@@ -475,7 +499,7 @@ function studyFocusCard() {
   return `
     <section class="panel study-focus-card">
       <div class="panel-heading">
-        <h2>🎯 Study Focus</h2>
+        <h2><i data-lucide="target"></i> Study Focus</h2>
         <span>आज का लक्ष्य</span>
       </div>
 
@@ -484,7 +508,9 @@ function studyFocusCard() {
           <strong>${percent}%</strong>
           <p>आज की पढ़ाई पूरी हुई</p>
         </div>
-        <div class="focus-icon">📚</div>
+        <div class="focus-icon">
+  <i data-lucide="book-open-check"></i>
+</div>
       </div>
 
       <div class="focus-progress-track">
@@ -493,20 +519,21 @@ function studyFocusCard() {
 
       <div class="focus-details">
         <div>
-          <span>✅</span>
+        <span><i data-lucide="badge-check"></i></span>
           <strong>${completed}/${total}</strong>
           <small>Topics पूरे</small>
         </div>
 
         <div>
-          <span>📖</span>
+        <span><i data-lucide="book-open"></i></span>
+        
           <strong>${focusSubject}</strong>
           <small>अगला Focus Subject</small>
         </div>
       </div>
 
       <div class="focus-thought">
-        💡 ${thought}
+      <i data-lucide="lightbulb"></i> ${thought}
       </div>
 
       <a href="timetable.html" class="focus-start-btn">
@@ -543,7 +570,7 @@ function tasksCard() {
   return `
     <section class="panel">
       <div class="panel-heading">
-        <h2>☑️ आज की पढ़ाई</h2>
+        <h2><i data-lucide="clipboard-check"></i> आज की पढ़ाई</h2>
         <a href="timetable.html">पूरा देखें →</a>
       </div>
 
@@ -605,7 +632,7 @@ function progressCard() {
   return `
     <section class="panel progress-panel">
       <div class="panel-heading">
-        <h2>🎯 आज का Daily Goal</h2>
+       <h2><i data-lucide="goal"></i> आज का Daily Goal</h2>
         <a href="timetable.html">देखें →</a>
       </div>
 
@@ -633,11 +660,11 @@ function progressCard() {
         </div>
       </div>
 
-      <div class="success-message">
-        ${percent === 100
-          ? "🏆 आज का लक्ष्य पूरा हो गया!"
-          : "💪 मेहनत जारी रखो, लक्ष्य पूरा होगा!"}
-      </div>
+     <div class="success-message">
+  ${percent === 100
+    ? '<i data-lucide="trophy"></i> आज का लक्ष्य पूरा हो गया!'
+    : '<i data-lucide="trending-up"></i> मेहनत जारी रखो, लक्ष्य पूरा होगा!'}
+</div>
     </section>
   `;
 }
@@ -671,7 +698,7 @@ function renderHome() {
 </section>
 <section class="quick-actions-section">
   <div class="section-heading">
-    <h2>⚡ Quick Actions</h2>
+    <h2><i data-lucide="rocket"></i> Quick Actions</h2>
     <span>एक क्लिक में जरूरी Pages</span>
   </div>
 
@@ -716,7 +743,7 @@ function renderHome() {
 
         <section class="subjects-section">
           <div class="section-heading">
-            <h2>📘 हमारे विषय</h2>
+            <h2><i data-lucide="notebook-tabs"></i> हमारे विषय</h2>
             <a href="subjects.html">सभी देखें →</a>
           </div>
           <div class="subjects-grid">
@@ -776,7 +803,7 @@ function renderSimplePage(title, content) {
 }
 
 function renderSubjects() {
-  renderSimplePage("📚 हमारे विषय", `
+renderSimplePage('<i data-lucide="library-big"></i> हमारे विषय', `
     <div class="subjects-grid">${subjectCards()}</div>
   `);
 }
@@ -890,7 +917,7 @@ const percent = totalTopics
     <div class="daily-progress-card">
       <div class="daily-progress-heading">
         <div>
-          <h3>📊 Daily ${isEnglish ? "Chapter" : "Topic"} Progress</h3>
+          <h3><i data-lucide="chart-no-axes-combined"></i> Daily ${isEnglish ? "Chapter" : "Topic"} Progress</h3>
           <p>${isToday ? "आज की पढ़ाई" : "पुरानी तारीख की Progress"}</p>
         </div>
         <strong>${percent}%</strong>
@@ -972,7 +999,7 @@ ${isEnglish ? `
 
               <div class="chapter-topics">
               <div class="chapter-notes">
-  <h4>📝 Chapter Notes</h4>
+ <h3><i data-lucide="notebook-pen"></i> Chapter Notes</h3>
 
 
 <div class="notes-toolbar">
@@ -1019,12 +1046,12 @@ ${isEnglish ? `
 <div class="notes-actions">
   <button type="button"
     onclick="copyChapterNote('${selected}', ${index})">
-    📋 Copy Notes
+  <i data-lucide="copy"></i> Copy Notes
   </button>
 
   <button type="button"
     onclick="clearChapterNote('${selected}', ${index})">
-    🗑️ Clear Notes
+  <i data-lucide="trash-2"></i> Clear Notes
   </button>
 </div>
 
@@ -1050,7 +1077,7 @@ ${isEnglish ? `
     </div>
   `;
 
-  renderSimplePage("📚 Chapters & Topics", content);
+renderSimplePage('<i data-lucide="folder-tree"></i> Chapters & Topics', content);
   lucide.createIcons();
 }
 
@@ -1367,7 +1394,10 @@ function renderTimetable() {
   <div class="daily-progress-card">
       <div class="daily-progress-heading">
         <div>
-          <h3>📅 7 दिनों का Smart Study Routine</h3>
+          <h3 class="smart-routine-title">
+  <i data-lucide="book-open"></i>
+  <span>7 दिनों का Smart Study Routine</span>
+</h3>
           <p>आज से अगले 6 दिनों तक की पढ़ाई</p>
         </div>
         <strong>${percent}%</strong>
@@ -1384,7 +1414,9 @@ function renderTimetable() {
       </div>
     </div>
   <div class="smart-estimate-card">
-  <div class="smart-estimate-icon">🎯</div>
+  <div class="smart-estimate-icon">
+  <i data-lucide="graduation-cap"></i>
+</div>
 
   <div class="smart-estimate-content">
     <h3>पूरा Syllabus कब तक होगा?</h3>
@@ -1397,12 +1429,16 @@ function renderTimetable() {
 
 
 <div class="smart-estimate-date">
-  📅 सभी Subjects की अनुमानित Completion Date:
+  <i data-lucide="calendar-check"></i>
+सभी Subjects की अनुमानित Completion Date:
   <strong>${formatSmartDate(estimatedCompletionDate)}</strong>
 </div>
 
 <div class="smart-subject-estimates">
-  <h4>📚 Subject-wise Completion</h4>
+  <h3 class="subject-completion-title">
+  <i data-lucide="book-check"></i>
+  <span>Subject-wise Completion</span>
+</h3>
 
   ${subjectEstimates.map(item => `
     <div class="smart-subject-estimate-row">
@@ -1435,7 +1471,9 @@ return `
     <summary class="smart-day-heading">
       <div>
         <h2>
-          ${isToday ? "🌟 आज का Routine" : "📅 " + formatSmartDate(date)}
+          ${isToday
+  ? '<i data-lucide="sun"></i> आज का Routine'
+  : '<i data-lucide="calendar-days"></i> ' + formatSmartDate(date)}
         </h2>
         <p>${formatSmartDate(date)}</p>
       </div>
@@ -1515,12 +1553,13 @@ return `
     
     }).join("")}
 
-    <div class="routine-note">
-      💡 अधूरे Topics अगले दिन भी रहेंगे। पूरा Topic अगली बार आगे बढ़ेगा।
-    </div>
+   <div class="routine-note">
+  <i data-lucide="lightbulb"></i>
+  अधूरे Topics अगले दिन भी रहेंगे। पूरा Topic अगली बार आगे बढ़ेगा।
+</div>
   `;
 
-  renderSimplePage("📅 Smart Study Routine", content);
+ renderSimplePage('<i data-lucide="graduation-cap"></i> Smart Study Routine', content);
   lucide.createIcons();
 }
 
@@ -2407,7 +2446,10 @@ const dailyPercentage = dailyTotal > 0
       return `
         <details class="date-marks-group" open>
           <summary>
-            <strong>📅 ${date}</strong>
+            <strong class="date-heading">
+  <i data-lucide="calendar-days"></i>
+  <span>${date}</span>
+</strong>
             <span>${dailyScore} / ${dailyTotal} अंक (${dailyPercentage}%)</span>
           </summary>
 
@@ -2494,7 +2536,8 @@ const dailyPercentage = dailyTotal > 0
         </div>
 
       </div>
-
+<div class="test-tools-layout">
+  <div class="test-entry-column">
       <div class="test-entry-card">
 
         <div class="test-section-heading">
@@ -2571,12 +2614,12 @@ const dailyPercentage = dailyTotal > 0
             </div>
           ` : ""}
 
-        </div>
+              </div>
       </div>
+  </div>
 
-   
-
-  <button class="top-ranking-toggle-btn" id="toggleTopRanking">
+  <div class="top-ranking-column">
+    <button class="top-ranking-toggle-btn" id="toggleTopRanking">
   <i data-lucide="trophy"></i>
   <span>Top 10 Best Test Days</span>
   <i data-lucide="chevron-down"></i>
@@ -2586,17 +2629,23 @@ const dailyPercentage = dailyTotal > 0
 
   <div class="test-section-heading">
     <div>
-      <h3>🏆 Top 10 Best Test Days</h3>
+      <h3 class="top-ranking-title">
+  <i data-lucide="trophy"></i>
+  <span>Top 10 Best Test Days</span>
+</h3>
       <p>कम से कम 3 टेस्ट वाले सबसे अच्छे दिन</p>
     </div>
     <i data-lucide="trophy"></i>
   </div>
 
-  <div class="top-days-ranking-list">
+   <div class="top-days-ranking-list">
     ${topDaysHTML}
   </div>
 
 </div>
+  </div>
+</div>
+
 <div class="marks-history-card">
 
   <div class="test-section-heading">
@@ -2991,7 +3040,10 @@ const progressPercent = totalCount
       <div class="daily-schedule-content">
         <div class="daily-schedule-subject" style="grid-column: 1 / -1;">
           <div class="daily-subject-heading">
-            <h3>${isSunday ? "🌿 रविवार की दिनचर्या" : "📅 रोज़ की दिनचर्या"}</h3>
+            <h3 class="daily-routine-title">
+  <i data-lucide="${isSunday ? "sprout" : "list-checks"}"></i>
+  <span>${isSunday ? "रविवार की दिनचर्या" : "रोज़ की दिनचर्या"}</span>
+</h3>
             <span>${routine.length} Activities</span>
           </div>
 
