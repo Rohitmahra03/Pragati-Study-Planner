@@ -2454,7 +2454,7 @@ const dailyPercentage = dailyTotal > 0
           </summary>
 
           <p class="best-day-score">
-            🏆 इस दिन सबसे ज्यादा अंक:
+          <i data-lucide="trophy"></i> इस दिन सबसे ज्यादा अंक:
             ${bestInDay.subject} — ${bestInDay.score} अंक
           </p>
 
